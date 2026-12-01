@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noruega (Jul–Ago 2026) — Revista Especial · Gerard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+
+  <!-- CAPÇALERA COMPARTIDA -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="../index.html" class="brand">
+        <span class="ng-frame" aria-hidden="true"></span>
+        <span>Gerard · Muntanya</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegació principal">
+        <a href="../index.html#sortides">Sortides</a>
+        <a href="../index.html#revistes">Revistes especials</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 2rem; padding-bottom: 3.5rem;">
+    <a href="../index.html#revistes" class="back-link">← Tornar a revistes especials</a>
+
+    <div class="section-head" style="margin-bottom: 1.25rem;">
+      <h2>Viatges i travesses · Noruega (Jul–Ago 2026)</h2>
+      <span class="section-note" id="header-meta">Noruega.pdf</span>
+    </div>
+
+    <!-- ENLLAÇOS DIRECTES D'OBERTURA I DESCÀRREGA -->
+    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem;">
+      <a href="./Noruega.pdf" target="_blank" rel="noopener" class="mag-link">Obrir revista en PDF ↗</a>
+      <a href="./Noruega.pdf" download="Noruega-2026.pdf" class="mag-link">Descarregar PDF ↓</a>
+    </div>
+
+    <!-- BARRA DE CONTROLS DEL BOOKLET -->
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.75rem 1rem; border: 1px solid #d6d3d1; background: #faf9f6; margin-bottom: 1rem;">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
+        <button type="button" id="prev-btn" class="mag-link" disabled>← Anterior</button>
+        <span id="page-counter" style="font-weight: 700; font-size: 0.9rem; padding: 0 0.35rem;">Carregant...</span>
+        <button type="button" id="next-btn" class="mag-link" disabled>Següent →</button>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
+        <label for="page-select" style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase;">Anar a:</label>
+        <select id="page-select" style="padding: 0.45rem 0.65rem; font-family: inherit; font-weight: 600;"></select>
+
+        <label for="mode-select" style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase;">Vista:</label>
+        <select id="mode-select" style="padding: 0.45rem 0.65rem; font-family: inherit; font-weight: 600;">
+          <option value="auto" selected>Auto (Pliego / Simple)</option>
+          <option value="spread">Doble pliego</option>
+          <option value="single">Pàgina simple</option>
+        </select>
+
+        <button type="button" id="fs-btn" class="mag-link">Pantalla completa</button>
+      </div>
+    </div>
+
+    <!-- ESCENARI BOOKLET -->
+    <div id="viewer-stage" style="position: relative; background: #141414; padding: clamp(1rem, 3vw, 2rem); min-height: 68vh; display: flex; justify-content: center; align-items: center; overflow: hidden;">
+      <div id="viewer-page-box" style="display: flex; justify-content: center; align-items: center; gap: 0; width: 100%;">
+        <p style="color: #d6d3d1; text-align: center; max-width: 54ch;">
+          Carregant el booklet de Noruega.pdf...
+        </p>
+      </div>
+    </div>
+
+    <button type="button" id="exit-fs-btn" class="mag-link" style="display: none; position: fixed; top: 1rem; right: 1rem; z-index: 9999;">Sortir de pantalla completa ✕</button>
+  </main>
+
+  <footer>
+    Gerard · Web personal allotjada a GitHub Pages
+  </footer>
+
+  <script type="module">
+    import * as pdfjsLib from "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.min.mjs";
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.6.82/build/pdf.worker.min.mjs";
+
+    const PDF_FILE = "./Noruega.pdf";
+    const MIN_SPREAD_WIDTH = 780;
+
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+    const counterEl = document.getElementById("page-counter");
+    const headerMetaEl = document.getElementById("header-meta");
+    const selectEl = document.getElementById("page-select");
+    const modeSelectEl = document.getElementById("mode-select");
+    const boxEl = document.getElementById("viewer-page-box");
+    const stageEl = document.getElementById("viewer-stage");
+    const fsBtn = document.getElementById("fs-btn");
+    const exitFsBtn = document.getElementById("exit-fs-btn");
+
+    let pdfDoc = null;
+    let totalPages = 0;
+    let currentPage = 1;
+    let isFullscreen = false;
+    let renderToken = 0;
+    let resizeTimer = null;
+
+    function isSpreadActive() {
+      const mode = modeSelectEl.value;
+      if (mode === "single") return false;
+      if (mode === "spread") return stageEl.clientWidth >= 560;
+      return stageEl.clientWidth >= MIN_SPREAD_WIDTH;
+    }
+
+    // Portada (pàg. 1) sola a la dreta; després parells (2-3), (4-5), etc.
+    function getSpreadPages(pageNum) {
+      if (!isSpreadActive()) {
+        return [pageNum];
+      }
+      if (pageNum <= 1) {
+        return [1];
+      }
+      const left = pageNum % 2 === 0 ? pageNum : pageNum - 1;
+      const right = left + 1 <= totalPages ? left + 1 : null;
+      return right ? [left, right] : [left];
+    }
+
+    function populateSelector(count) {
+      selectEl.innerHTML = "";
+      for (let i = 1; i <= count; i++) {
+        const opt = document.createElement("option");
+        opt.value = String(i);
+        opt.textContent = "Pàg. " + i;
+        selectEl.appendChild(opt);
+      }
+    }
+
+    function updateControls(pagesShown) {
+      if (!pdfDoc) {
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        return;
+      }
+      const firstShown = pagesShown[0];
+      const lastShown = pagesShown[pagesShown.length - 1];
+
+      if (pagesShown.length === 2) {
+        counterEl.textContent = `Pliego ${firstShown}–${lastShown} / ${totalPages}`;
+      } else if (isSpreadActive() && firstShown === 1) {
+        counterEl.textContent = `Portada (Pàg. 1) / ${totalPages}`;
+      } else {
+        counterEl.textContent = `Pàgina ${firstShown} / ${totalPages}`;
+      }
+
+      selectEl.value = String(firstShown);
+      prevBtn.disabled = firstShown <= 1;
+      nextBtn.disabled = lastShown >= totalPages;
+    }
+
+    async function buildPageCanvas(pageNum, maxWidthPx, maxHeightVh) {
+      const page = await pdfDoc.getPage(pageNum);
+      const baseViewport = page.getViewport({ scale: 1 });
+      const targetScale = Math.min(2.2, Math.max(1.1, maxWidthPx / baseViewport.width));
+      const viewport = page.getViewport({ scale: targetScale });
+
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = Math.floor(viewport.width);
+      canvas.height = Math.floor(viewport.height);
+      canvas.style.display = "block";
+      canvas.style.maxWidth = "100%";
+      canvas.style.maxHeight = maxHeightVh;
+      canvas.style.width = "auto";
+      canvas.style.height = "auto";
+      canvas.style.background = "#ffffff";
+
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      return canvas;
+    }
+
+    async function renderBooklet(targetPage = currentPage) {
+      if (!pdfDoc) return;
+      currentPage = Math.max(1, Math.min(totalPages, targetPage));
+
+      const token = ++renderToken;
+      const spread = isSpreadActive();
+      const pagesShown = getSpreadPages(currentPage);
+      updateControls(pagesShown);
+
+      const availableInnerWidth = Math.max(260, stageEl.clientWidth - 48);
+      const perPageMaxWidth = spread && pagesShown.length === 2
+        ? Math.floor(availableInnerWidth / 2)
+        : availableInnerWidth;
+      const maxHeightVh = isFullscreen ? "92vh" : "76vh";
+
+      try {
+        const canvases = [];
+        for (const pNum of pagesShown) {
+          const c = await buildPageCanvas(pNum, perPageMaxWidth, maxHeightVh);
+          if (token !== renderToken) return;
+          canvases.push(c);
+        }
+
+        const wrapper = document.createElement("div");
+        wrapper.style.display = "flex";
+        wrapper.style.justifyContent = "center";
+        wrapper.style.alignItems = "center";
+        wrapper.style.maxWidth = "100%";
+        wrapper.style.boxShadow = "0 18px 42px rgba(0, 0, 0, 0.6)";
+
+        if (spread && pagesShown.length === 1 && pagesShown[0] === 1) {
+          // Portada sola a la cara dreta del pliego
+          const spacer = document.createElement("div");
+          spacer.style.width = `${canvases[0].clientWidth || 320}px`;
+          spacer.style.visibility = "hidden";
+          wrapper.appendChild(spacer);
+          canvases[0].style.boxShadow = "inset 8px 0 14px -8px rgba(0,0,0,0.28)";
+          wrapper.appendChild(canvases[0]);
+        } else if (spread && canvases.length === 2) {
+          canvases[0].style.boxShadow = "inset -10px 0 16px -10px rgba(0,0,0,0.35)";
+          canvases[1].style.boxShadow = "inset 10px 0 16px -10px rgba(0,0,0,0.35)";
+          wrapper.appendChild(canvases[0]);
+          wrapper.appendChild(canvases[1]);
+        } else {
+          wrapper.appendChild(canvases[0]);
+        }
+
+        // Clic esquerre / dret sobre el booklet per passar full
+        wrapper.addEventListener("click", (ev) => {
+          const rect = wrapper.getBoundingClientRect();
+          const clickX = ev.clientX - rect.left;
+          if (clickX < rect.width * 0.35) {
+            stepBooklet(-1);
+          } else if (clickX > rect.width * 0.65) {
+            stepBooklet(1);
+          }
+        });
+
+        boxEl.innerHTML = "";
+        boxEl.appendChild(wrapper);
+      } catch (err) {
+        if (token !== renderToken) return;
+        boxEl.innerHTML = `<p style="color: #d6d3d1; text-align: center;">No s'ha pogut renderitzar el booklet en aquest moment.</p>`;
+      }
+    }
+
+    function stepBooklet(direction) {
+      if (!pdfDoc) return;
+      const pagesShown = getSpreadPages(currentPage);
+      const firstShown = pagesShown[0];
+      const lastShown = pagesShown[pagesShown.length - 1];
+
+      if (direction > 0) {
+        if (isSpreadActive()) {
+          if (firstShown === 1) {
+            renderBooklet(2);
+          } else {
+            renderBooklet(Math.min(totalPages, lastShown + 1));
+          }
+        } else {
+          renderBooklet(Math.min(totalPages, currentPage + 1));
+        }
+      } else {
+        if (isSpreadActive()) {
+          if (firstShown <= 2) {
+            renderBooklet(1);
+          } else {
+            renderBooklet(Math.max(1, firstShown - 2));
+          }
+        } else {
+          renderBooklet(Math.max(1, currentPage - 1));
+        }
+      }
+    }
+
+    function setFullscreen(active) {
+      isFullscreen = active;
+      if (active) {
+        stageEl.style.position = "fixed";
+        stageEl.style.inset = "0";
+        stageEl.style.zIndex = "9990";
+        stageEl.style.minHeight = "100vh";
+        stageEl.style.padding = "1rem";
+        exitFsBtn.style.display = "inline-block";
+      } else {
+        stageEl.style.position = "";
+        stageEl.style.inset = "";
+        stageEl.style.zIndex = "";
+        stageEl.style.minHeight = "68vh";
+        stageEl.style.padding = "clamp(1rem, 3vw, 2rem)";
+        exitFsBtn.style.display = "none";
+      }
+      renderBooklet(currentPage);
+    }
+
+    prevBtn.addEventListener("click", () => stepBooklet(-1));
+    nextBtn.addEventListener("click", () => stepBooklet(1));
+    selectEl.addEventListener("change", (e) => renderBooklet(Number(e.target.value)));
+    modeSelectEl.addEventListener("change", () => renderBooklet(currentPage));
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") stepBooklet(-1);
+      if (e.key === "ArrowRight") stepBooklet(1);
+      if (e.key === "Escape" && isFullscreen) setFullscreen(false);
+    });
+
+    fsBtn.addEventListener("click", () => setFullscreen(true));
+    exitFsBtn.addEventListener("click", () => setFullscreen(false));
+
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (pdfDoc) renderBooklet(currentPage);
+      }, 150);
+    });
+
+    try {
+      const loadingTask = pdfjsLib.getDocument(PDF_FILE);
+      pdfDoc = await loadingTask.promise;
+      totalPages = pdfDoc.numPages;
+      headerMetaEl.textContent = `${totalPages} pàgines · Noruega.pdf`;
+      populateSelector(totalPages);
+      await renderBooklet(1);
+    } catch (error) {
+      counterEl.textContent = "Enllaç directe";
+      boxEl.innerHTML = `
+        <div style="color: #f6f4ef; text-align: center; max-width: 54ch; padding: 1rem;">
+          <p style="margin-bottom: 1rem;">
+            No s'ha pogut renderitzar el booklet en el visor (habitual en obrir el fitxer en local des de <code>file://</code>; en servidor o a GitHub Pages carrega automàticament). Pots obrir o descarregar <strong>Noruega.pdf</strong> amb els botons superiors.
+          </p>
+        </div>
+      `;
+    }
+  </script>
+
+</body>
+</html>
