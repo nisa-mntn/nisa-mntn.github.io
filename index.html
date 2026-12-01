@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- TÍTOL DE LA PESTANYA DEL NAVEGADOR -->
+  <title>Gerard — Quadern de Muntanya i Revistes</title>
+
+  <!-- TIPOGRAFIES EDITORIAL (Newsreader + Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FULL D'ESTILS GLOBAL: comparteix aquest enllaç a qualsevol subpàgina -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- =====================================================================
+       BARRA SUPERIOR I MENÚ:
+       - <span class="ng-frame"> dibuixa el marc groc rectangular.
+       - Modifica el nom de marca o els enllaços de navegació segons calgui.
+       ===================================================================== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand">
+        <span class="ng-frame" aria-hidden="true"></span>
+        <span>Gerard · Muntanya</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegació principal">
+        <a href="#sortides">Sortides</a>
+        <a href="#revistes">Revistes especials</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+
+      <!-- ===================================================================
+           1. INTRODUCCIÓ:
+           - .kicker: etiqueta superior curta
+           - <h1>: titular principal
+           - <p>: paràgraf introductori
+           =================================================================== -->
+      <section class="hero">
+        <span class="kicker">Cròniques de sortides i rutes</span>
+        <h1>Sempre intentant passar-ho bé allà fora!</h1>
+        <p>
+          Soc en Gerard. Aquí pots trobar les sortides que faig.
+        </p>
+      </section>
+
+      <!-- ===================================================================
+           2. SORTIDES A LA MUNTANYA (PER ORDRE CRONOLÒGIC + FILTRE):
+           - Per afegir una categoria al menú: afegeix un <button class="cat-btn" data-cat="nom">
+             i assigna data-category="nom" a les sortides d'aquesta disciplina.
+           - Per afegir una sortida nova: duplica un <article class="log-item">...</article>
+             i omple la foto, data, zona, títol, descripció i dades clau.
+           =================================================================== -->
+      <section id="sortides">
+        <div class="section-head">
+          <h2>Sortides a la muntanya</h2>
+          <span class="section-note">Ordre cronològic</span>
+        </div>
+
+        <!-- MENÚ INTERACTIU DE CATEGORIES -->
+        <div class="category-menu" role="group" aria-label="Filtrar sortides per categoria">
+          <button type="button" class="cat-btn active" data-cat="all">Totes</button>
+          <button type="button" class="cat-btn" data-cat="alpinisme">Alpinisme</button>
+          <button type="button" class="cat-btn" data-cat="barrancs">Excursionisme</button>
+          <button type="button" class="cat-btn" data-cat="barrancs">Skimo</button>
+          <button type="button" class="cat-btn" data-cat="bici">Bici</button>
+          <button type="button" class="cat-btn" data-cat="barrancs">Trail</button>
+          <button type="button" class="cat-btn" data-cat="barrancs">Barrancs</button>
+          <button type="button" class="cat-btn" data-cat="barrancs">Escalada</button>
+        </div>
+
+        <div class="log-list">
+          <!-- SORTIDA 1 -->
+          <article class="log-item" data-category="alpinisme">
+            <div class="log-photo" style="background-image: url('https://www.aemuntanya.cat/wp-content/uploads/2026/11/foto-1.jpg');"></div>
+            <div class="log-content">
+              <div class="log-meta">
+                <span class="log-date">Octubre 2026</span>
+                <span class="log-zone">Pirineu · Panticosa</span>
+              </div>
+              <h3>Cresta dels infiernos</h3>
+              <p>
+                Ruta d'alta muntanya realitzant tres tresmils en una jornada. 
+                Primera sortida com a vocal de la secció de joves de l'AEM.
+              </p>
+              <div class="log-specs">Alpinisme · Estival</div>
+            </div>
+          </article>
+
+        <div class="log-list">
+          <article class="log-item" data-category="Excursionisme">
+            <div class="log-photo" style="background-image: url('https://i.ibb.co/wZ1rVm61/IMG-7712.jpg');"></div>
+            <div class="log-content">
+              <div class="log-meta">
+                <span class="log-date">Setembre 2026</span>
+                <span class="log-zone">Pirineu · Massis del Carlit</span>
+              </div>
+              <h3>Vivac al Pic Peric</h3>
+              <p>
+                Ruta per la zona del Massís del Carlit amb pernocta a un cim de 2.800m.
+              </p>
+              <div class="log-specs">Alpinisme · Estival</div>
+            </div>
+          </article>
+
+        <div class="log-list">
+          <article class="log-item" data-category="alpinisme">
+            <div class="log-photo" style="background-image: url('https://i.ibb.co/0RczK0y9/IMG-2846.jpg');"></div>
+            <div class="log-content">
+              <div class="log-meta">
+                <span class="log-date">Setembre 2026</span>
+                <span class="log-zone">Pirineu · Possets-Maladeta</span>
+              </div>
+              <h3>L'Aneto per Coronas</h3>
+              <p>
+                Coronem el sostre dels pirineus a 3.404m í diversos cims secundaris per anar tancant la temporada estival en alçada
+              </p>
+              <div class="log-specs">Alpinisme · Estival</div>
+            </div>
+          </article>
+
+
+
+
+
+
+
+
+
+        </div>
+      </section>
+    </div>
+
+    <!-- =====================================================================
+         3. REVISTES ESPECIALS:
+         - Per afegir una revista nova, duplica un <article class="mag-card">...</article>
+           i canvia l'etiqueta, el títol, el resum i l'enllaç al PDF o pàgina.
+         ===================================================================== -->
+    <section id="revistes" class="magazines-band">
+      <div class="container">
+        <div class="section-head">
+          <h2>Revistes especials</h2>
+          <span class="section-note">Edicions monogràfiques</span>
+        </div>
+
+        <div class="mag-grid">
+          <!-- REVISTA 1 -->
+          <article class="mag-card">
+            <div>
+              <span class="mag-cover-badge">Especial · 40 pàgines</span>
+              <h3>Especial Noruega 2026</h3>
+              <p>
+                Edició impresa i digital amb crònica, cartografia, selecció fotogràfica i notes de viatge
+                de l'expedició per Lofoten i Svartisen.
+              </p>
+            </div>
+            <a href="revistes/noruega-code.html" class="mag-link">Obrir revista →</a>
+          </article>
+
+          <!-- REVISTA 2 -->
+          <article class="mag-card">
+            <div>
+              <span class="mag-cover-badge">Pròximament</span>
+              <h3>Quaderns del Pirineu</h3>
+              <p>
+                Recull especial amb fitxes de rutes, condicions d'hivern i travesses per sectors del
+                Pirineu.
+              </p>
+            </div>
+            <a href="#sortides" class="mag-link">Veure sortides base →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PEU DE PÀGINA -->
+  <footer>
+    Gerard · Web personal allotjada a GitHub Pages
+  </footer>
+
+  <!-- =====================================================================
+       SCRIPT DEL FILTRE PER CATEGORIES
+       ===================================================================== -->
+  <script>
+    const catButtons = document.querySelectorAll('.cat-btn');
+    const logItems = document.querySelectorAll('.log-item');
+
+    catButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const selectedCat = button.getAttribute('data-cat');
+
+        catButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        logItems.forEach(item => {
+          const itemCat = item.getAttribute('data-category');
+          if (selectedCat === 'all' || itemCat === selectedCat) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

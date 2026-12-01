@@ -1,0 +1,641 @@
+/* ==========================================================================
+   VARIABLES GLOBALS I ESTILS BASE (styles.css)
+   Qualsevol pàgina HTML que enllaci aquest arxiu heretarà tot el disseny.
+   ========================================================================== */
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --ink: #141414;
+  --muted: #57534e;
+  --border: #e2ddd3;
+  --ng-yellow: #ffcc00;
+  --ng-yellow-dark: #e6b800;
+  --max-width: 1120px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   CAPÇALERA I NAVEGACIÓ
+   ========================================================================== */
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.topbar-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.ng-frame {
+  display: inline-block;
+  width: 22px;
+  height: 30px;
+  border: 4px solid var(--ng-yellow);
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   CONTENIDOR I TIPOGRAFIA EDITORIAL
+   ========================================================================== */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+h1, h2, h3 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 700;
+  line-height: 1.18;
+}
+
+.hero {
+  padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(2rem, 5vw, 3rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.kicker {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  background: var(--ng-yellow);
+  color: var(--ink);
+  padding: 0.2rem 0.55rem;
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  max-width: 18ch;
+  margin-bottom: 1.1rem;
+}
+
+.hero p {
+  font-size: clamp(1rem, 1.5vw, 1.1rem);
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+section {
+  padding: clamp(2.5rem, 5vw, 3.5rem) 0;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 0.65rem;
+  margin-bottom: 1.4rem;
+  gap: 0.75rem 1rem;
+  flex-wrap: wrap;
+}
+
+.section-head h2 {
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+}
+
+.section-note {
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   MENÚ INTERACTIU DE CATEGORIES
+   ========================================================================== */
+.category-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 2rem;
+}
+
+.cat-btn {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.95rem;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.cat-btn:hover {
+  border-color: var(--ink);
+}
+
+.cat-btn.active {
+  background: var(--ng-yellow);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   LLISTAT CRONOLÒGIC DE SORTIDES
+   ========================================================================== */
+.log-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.log-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) 1fr;
+  overflow: hidden;
+}
+
+.log-item.hidden {
+  display: none;
+}
+
+.log-photo {
+  min-height: 220px;
+  background-size: cover;
+  background-position: center;
+  background-color: #dcd6ca;
+}
+
+.log-content {
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.log-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.5rem;
+}
+
+.log-date {
+  font-weight: 700;
+  color: var(--ink);
+  background: #fff4c2;
+  padding: 0.15rem 0.5rem;
+  border-left: 3px solid var(--ng-yellow-dark);
+}
+
+.log-zone {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.log-content h3 {
+  font-size: clamp(1.25rem, 2.2vw, 1.45rem);
+  margin-bottom: 0.5rem;
+}
+
+.log-content p {
+  color: var(--muted);
+  font-size: 0.96rem;
+  margin-bottom: 0.9rem;
+}
+
+.log-specs {
+  font-size: 0.85rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   SECCIÓ DE REVISTES ESPECIALS
+   ========================================================================== */
+.magazines-band {
+  background: #141414;
+  color: #f6f4ef;
+  padding: clamp(3rem, 6vw, 4rem) 0;
+}
+
+.magazines-band .section-head {
+  border-bottom-color: var(--ng-yellow);
+}
+
+.magazines-band .section-note {
+  color: #d6d3d1;
+}
+
+.mag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.mag-card {
+  background: #1e1e1e;
+  border: 1px solid #333333;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.mag-cover-badge {
+  display: inline-block;
+  border: 2px solid var(--ng-yellow);
+  color: var(--ng-yellow);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.2rem 0.5rem;
+  margin-bottom: 1rem;
+  width: fit-content;
+}
+
+.mag-card h3 {
+  font-size: 1.4rem;
+  color: #ffffff;
+  margin-bottom: 0.6rem;
+}
+
+.mag-card p {
+  color: #d6d3d1;
+  font-size: 0.93rem;
+  margin-bottom: 1.25rem;
+}
+
+.mag-link {
+  color: var(--ng-yellow);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.mag-link:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   PEU DE PÀGINA
+   ========================================================================== */
+footer {
+  text-align: center;
+  padding: 2.2rem 1.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}
+
+/* ==========================================================================
+   DISSENY ADAPTATIU (TABLET I MÒBIL)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .log-item {
+    grid-template-columns: 1fr;
+  }
+
+  .log-photo {
+    min-height: 210px;
+  }
+
+  .log-content {
+    padding: 1.25rem 1.35rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar-inner {
+    padding: 0.75rem 1rem;
+  }
+
+  .container {
+    padding: 0 1rem;
+  }
+
+  .nav-links {
+    gap: 0.9rem;
+    font-size: 0.82rem;
+  }
+
+  .cat-btn {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.76rem;
+  }
+}
+/* ==========================================================================
+   PÀGINA DE SORTIDA I GALERIA EN EL NÚVOL
+   ========================================================================== */
+.article-wrap {
+  padding: clamp(2rem, 5vw, 3.2rem) 0 clamp(3rem, 6vw, 4.5rem);
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.article-header {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.article-header h1 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  margin: 0.6rem 0 0.8rem;
+}
+
+.tech-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 2.2rem;
+}
+
+.tech-box span {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.tech-box strong {
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.article-body {
+  max-width: 72ch;
+}
+
+.article-body h2 {
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  margin: 2rem 0 0.75rem;
+}
+
+.article-body p {
+  margin-bottom: 1.1rem;
+  color: var(--ink);
+}
+
+.gallery-section {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 2px solid var(--ink);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.gallery-thumb {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.gallery-thumb:hover img {
+  transform: scale(1.03);
+}
+
+/* Visor senzill en clicar una foto */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 20, 0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 50;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+.lightbox img {
+  max-width: 92vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border: 2px solid var(--ng-yellow);
+}
+
+.lightbox-close {
+  position: fixed;
+  top: 1rem;
+  right: 1.25rem;
+  background: var(--ng-yellow);
+  color: var(--ink);
+  border: none;
+  padding: 0.45rem 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+/* ==========================================================================
+   VISOR DE REVISTA ESTIL PDF / PÀGINES DINS LA WEB
+   ========================================================================== */
+.viewer-wrap {
+  padding: clamp(1.5rem, 4vw, 2.5rem) 0 clamp(3rem, 6vw, 4.5rem);
+}
+
+.viewer-toolbar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.85rem 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.viewer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.viewer-btn {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 0.45rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.viewer-btn:hover:not(:disabled) {
+  background: var(--ng-yellow);
+}
+
+.viewer-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.viewer-counter {
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0 0.4rem;
+}
+
+.viewer-stage {
+  background: #141414;
+  border: 2px solid var(--ink);
+  padding: clamp(0.75rem, 3vw, 2rem);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+}
+
+.viewer-stage.fullscreen-mode {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  border: none;
+  padding: 1rem;
+}
+
+.viewer-page-box {
+  position: relative;
+  max-width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.viewer-page-box img,
+.viewer-page-box canvas,
+.viewer-page-box iframe {
+  max-width: 100%;
+  max-height: 78vh;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  background: #ffffff;
+}
+
+.viewer-page-box iframe {
+  width: min(920px, 100%);
+  height: 78vh;
+  border: none;
+}
+
+.viewer-exit-fs {
+  display: none;
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 70;
+  background: var(--ng-yellow);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  padding: 0.45rem 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.viewer-stage.fullscreen-mode + .viewer-exit-fs {
+  display: inline-block;
+}
